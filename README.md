@@ -71,41 +71,24 @@ cd template-repository
 
 テンプレートから作ったリポジトリでは、URL とディレクトリの名前を、作ったリポジトリのものに替える。
 
-### 4. ツールを入れる
+### 4. ツールと hook を入れる
 
 ```bash
-aqua install
-mise trust
-mise install
+aqua exec -- go-task setup
 ```
 
-aqua は、ダウンロードしたファイルを `aqua-checksums.json` の checksum と比べ、違えば失敗する。
+[go-task](https://taskfile.dev) (`Taskfile.yml` に書いた処理を動かすツール) が、次のことをする。clone ごとに 1 回実行する。何度実行してもよく、2 回目からは `go-task setup` でも動く。
 
-`mise trust` は、このリポジトリの `mise.toml` を読むことを mise に許す。
+- `aqua.yaml` と `mise.toml` のツールを入れる。aqua は、ダウンロードしたファイルを `aqua-checksums.json` の checksum と比べ、違えば失敗する。mise には、このリポジトリの `mise.toml` を読むことを許す (`mise trust`)
+- PATH で最初に見つかる `hk` が、このリポジトリのバージョンかを確かめる
+- `origin/HEAD` (remote の default branch の記録) がなければ作る。push するコミットの秘密情報を調べる範囲を決めるのに使う
+- Git の hook を入れる。コミットと push のたびに、hk が検査を動かすようになる
 
-### 5. バージョンを確かめる
+最後に `setup: Done.` と出れば終わり。`setup: FAILED.` と出たら、hook が動かず、検査なしでコミットできてしまうことがある。その上に出たエラーを直し、もう一度実行してからコミットする。
 
-```bash
-hk --version
-pkl --version
-oxfmt --version
-```
+remote がまだないリポジトリでは、`origin/HEAD` を作らずに終わる。remote を足して push した後に、もう一度実行する。
 
-`imports/hk.yaml`、`imports/pkl.yaml`、`mise.toml` に書いたバージョンが出ることを確かめる。
-違うバージョンが出たら、別の場所に入れたものが先に見つかっている。`which -a hk pkl oxfmt` で場所を調べる。
-
-- `hk` か `pkl` が違うとき:
-  aqua の `bin` を PATH の先頭に置く
-- `oxfmt` が違うとき:
-  aqua のグローバルの設定に `oxfmt` があれば消す
-
-### 6. hook を入れる
-
-```bash
-hk install
-```
-
-コミットと push のたびに、hk が検査を動かすようになる。clone ごとに 1 回実行する。
+`hk fix` が Markdown などの整形で失敗したら、`oxfmt --version` が `mise.toml` のバージョンかを確かめる。違えば、aqua のグローバルの設定から `oxfmt` を消す。`pkl` の検査が失敗したら、`pkl --version` が `imports/pkl.yaml` のバージョンかを確かめる。違えば、aqua の `bin` を PATH の先頭に置く。
 
 テンプレートから作ったリポジトリでは、「[main を守る](#main-を守る)」の設定も 1 回行う。
 
@@ -118,7 +101,7 @@ hk fix --all
 
 `hk check` は調べるだけで、`hk fix` は直せるものを直す。リンクの検査は、外のサイトに接続する。
 
-`hk install` の後は、次の hook も動く。
+`go-task setup` の後は、次の hook も動く。
 
 - `pre-commit`:
   コミットするファイルを調べ、直せるものは直してコミットに入れる。main への直接のコミットは止めるので、ブランチを作ってからコミットする
@@ -143,8 +126,8 @@ hk fix --all
 hk-config は、ファイルの種類を見て検査を選ぶ。例えば、`*.py` のファイルを足すと、Python の検査が動き、ツールがなければ失敗する。言語を使い始めるときに、ツールを足す。
 
 1. 言語のファイルを `git add` してから `hk check --all --no-fail-fast` を実行し、足りないツールを調べる
-2. hk-config の [`imports/`](https://github.com/hituzi-no-sippo/hk-config/tree/main/imports) か [`mise.toml`](https://github.com/hituzi-no-sippo/hk-config/blob/main/mise.toml) に、そのツールがあれば、同じバージョンを使う
-3. 下の「ツールの置き場所」の順に、足す所を決める。aqua で足す手順は「aqua のツールを足す」、mise で足す手順は「mise のツールを足す」にある
+2. hk-config の [`imports/`](https://github.com/hituzi-no-sippo/hk-config/tree/main/imports) に、その言語のファイルがあれば、「[hk-config のツールを写す](#hk-config-のツールを写す)」の手順で足す
+3. まだ足りないツールは、「[ツールの置き場所](#ツールの置き場所)」の順に足す所を決める。hk-config の [`mise.toml`](https://github.com/hituzi-no-sippo/hk-config/blob/main/mise.toml) にあれば、同じバージョンを使う
 4. もう一度 `hk check --all` を実行する
 
 使わない検査は、ツールを入れずに外してよい。
@@ -242,7 +225,7 @@ gh-actions-lock
 次の順に、最初に当てはまる所で管理する。
 
 1. aqua で入れられるツール:
-   `imports/<種類>.yaml`
+   hk-config の [`imports/`](https://github.com/hituzi-no-sippo/hk-config/tree/main/imports) にあるものは `imports/<種類>.yaml`、ないものは `aqua.yaml`
 2. uv、bun、pnpm などのパッケージマネージャーをプロジェクトが使っていて、そこで入れられるツール:
    そのパッケージマネージャー
 3. どちらでも入れられないツール:
@@ -254,14 +237,24 @@ aqua にあっても、aqua のものでは動かないと分かったツール�
 
 範囲や `latest` を使わず、`2.19.0` のように全部の桁を書く。
 
+### hk-config のツールを写す
+
+`KIND` に、hk-config の `imports/` にあるファイルの名前を書く。
+
+```bash
+go-task tools:add KIND=python
+```
+
+`hk.pkl` が読むバージョンの hk-config から `imports/python.yaml` を写し、checksum を足して、ツールを入れる。変わった `imports/` のファイルと `aqua-checksums.json` を、同じコミットに入れる。
+
+hk-config のバージョンを上げて、要るツールが増えたときも、同じコマンドを使う。ファイルを丸ごと置き換えるので、出てきた差分を読み、手で上げたバージョンが下がっていれば戻す。使わないツールは消してよい。
+
 ### aqua のツールを足す
 
-1. `imports/<種類>.yaml` に書く。`<種類>` は [hk-config の `imports/`](https://github.com/hituzi-no-sippo/hk-config/tree/main/imports) と同じ名前にする。言語を足すときは、`imports/python.yaml` のようにファイルを 1 つ足す。`aqua.yaml` は `imports/` のファイルを全部読むので、変えなくてよい
+1. hk-config にないツールを、`aqua.yaml` の `packages` に書く。`imports/` のファイルに書くと、hk-config から写したときに消える
 
    ```yaml
-   ---
-   packages:
-     - name: astral-sh/ruff@0.17.8
+   - name: cli/cli@v2.108.0
    ```
 
 2. checksum を足してから、ツールを入れる
@@ -271,9 +264,9 @@ aqua にあっても、aqua のものでは動かないと分かったツール�
    aqua install
    ```
 
-3. `imports/` のファイルと `aqua-checksums.json` を、同じコミットに入れる
+3. `aqua.yaml` と `aqua-checksums.json` を、同じコミットに入れる
 
-バージョンを変えるときも、2 と 3 を行う。使わなくなったバージョンの checksum は、`aqua update-checksum --prune` で消す。
+`imports/` のツールのバージョンを手で変えるときも、2 を行い、変えたファイルと `aqua-checksums.json` を同じコミットに入れる。使わなくなったバージョンの checksum は、`aqua update-checksum --prune` で消す。
 
 ### mise のツールを足す
 

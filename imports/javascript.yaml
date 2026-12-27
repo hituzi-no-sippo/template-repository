@@ -1,4 +1,0 @@
----
-packages:
-  # oxfmt in `mise.toml` runs on it.
-  - name: nodejs/node@v26.15.1

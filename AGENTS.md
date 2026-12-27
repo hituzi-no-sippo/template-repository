@@ -2,6 +2,10 @@
 
 ツールの入れ方、検査の変え方、CI、GitHub の設定の手順は [README.md](README.md) にある。
 
+## 作業を始める前に
+
+clone か worktree を作ったら、`aqua exec -- go-task setup` を実行する。失敗したまま進めると、hook が動かず、検査なしでコミットされる。
+
 ## 設計を決める
 
 - 仕様:
@@ -38,11 +42,13 @@ impeccable も `docs/PRODUCT.md` と `docs/DESIGN.md` を読む。impeccable の
 次の順に、最初に当てはまる所で管理する。バージョンは `2.19.0` のように全部の桁を書く。
 
 1. aqua で入れられるツール:
-   `imports/<種類>.yaml`
+   hk-config の [`imports/`](https://github.com/hituzi-no-sippo/hk-config/tree/main/imports) にあるものは、`go-task tools:add KIND=<種類>` で `imports/<種類>.yaml` に写す。ないものは `aqua.yaml` に書く
 2. プロジェクトが使うパッケージマネージャー (uv、bun、pnpm など) で入れられるツール:
    そのパッケージマネージャー
 3. どちらでも入れられないツールと、aqua のものでは動かないツール:
    `mise.toml`
+
+`imports/` のファイルは hk-config から写すたびに置き換わるので、hk-config にないツールを書かない。
 
 コマンドは README の「[ツールの置き場所](README.md#ツールの置き場所)」にある。
 ツールがなくて hk が失敗すると、hk は `mise use` を勧めるが、上の順で入れる。
@@ -52,7 +58,7 @@ impeccable も `docs/PRODUCT.md` と `docs/DESIGN.md` を読む。impeccable の
 - hk:
   リント、フォーマット、コミットと push のときの検査。`hk.pkl` は [hk-config](https://github.com/hituzi-no-sippo/hk-config) を読む
 - go-task:
-  hk でできない処理 (ビルド、リリースなど) を `Taskfile.yml` に書く。リントとフォーマットは `hk check` と `hk fix` で動かし、タスクにしない
+  hk でできない処理 (clone した後の準備、ビルド、リリースなど) を `Taskfile.yml` に書く。リントとフォーマットは `hk check` と `hk fix` で動かし、タスクにしない
 
 ### Vite+ を使うとき
 
@@ -63,7 +69,7 @@ Vite+ を入れた後に `vp hooks disable` を実行する。Vite+ が git の 
 
 Ruby と gem は [rv](https://github.com/spinel-coop/rv) で入れる。使えるのは Ruby 3.2 以上。
 
-1. `imports/ruby.yaml` に `spinel-coop/rv` を足し、aqua で入れる
+1. `go-task tools:add KIND=ruby` で rv を入れる
 
 2. Ruby のバージョンを決める。`.ruby-version` ができる
 
