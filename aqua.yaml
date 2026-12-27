@@ -1,0 +1,16 @@
+---
+# aqua - Declarative CLI Version Manager
+# https://aquaproj.github.io/
+checksum:
+  enabled: true
+  require_checksum: true
+  supported_envs:
+    - linux/amd64
+    - linux/arm64
+registries:
+  - type: standard
+    ref: v4.610.0  # renovate: depName=aquaproj/aqua-registry
+packages:
+  # One file for each kind of tool, named after the groups of hk-config:
+  # https://github.com/hituzi-no-sippo/hk-config/tree/main/imports
+  - import: imports/*.yaml

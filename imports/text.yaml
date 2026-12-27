@@ -1,0 +1,4 @@
+---
+packages:
+  - name: editorconfig-checker/editorconfig-checker@v4.1.0
+  - name: google/keep-sorted@v0.12.0
