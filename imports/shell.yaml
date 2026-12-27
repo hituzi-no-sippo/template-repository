@@ -1,0 +1,4 @@
+---
+packages:
+  # arbitre checks the scripts in `run:` of the workflows with it, and skips them without it.
+  - name: koalaman/shellcheck@v0.12.0
