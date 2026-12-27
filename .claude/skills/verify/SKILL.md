@@ -17,7 +17,8 @@ description: このリポジトリの変更が本当に動くかを、検査、�
 ## 2. 検査とテストを動かす
 
 1. `hk check --all` が終了コード 0 で終わる
-2. `Taskfile.yml` に `test`、`coverage`、`mutation` のタスクがあれば、`go-task <タスク>` が終了コード 0 で終わる
+2. `Taskfile.yml` に `test` と `coverage` のタスクがあれば、`go-task <タスク>` が終了コード 0 で終わる
+3. `Taskfile.yml` に `mutation` のタスクがあれば、`go-task mutation BASE=origin/HEAD` が終了コード 0 で終わる。`BASE` には、1 で比べたものと同じコミットを書く。テストだけを変えたときは、`BASE` を付けると何も壊さないので、付けずに動かす。終了コードが 0 でも、テストが気づかなかった壊し方が出ることがある。出たら、[docs/testing.md](../../../docs/testing.md#mutation-testing-の読み方) に従ってテストを足すか、足さない理由を報告に書く
 
 テストのタスクがなければ、報告に「テストなし」と書いて進む。
 
