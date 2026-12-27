@@ -1,0 +1,84 @@
+# AGENTS.md
+
+ツールの入れ方、検査の変え方、CI、GitHub の設定の手順は [README.md](README.md) にある。
+
+## 設計を決める
+
+- 仕様:
+  要件や完了の条件が曖昧な依頼では、実装の前に `/grill-with-docs` を打つように使用者に提案する。質問で仕様を詰め、用語と判断を文書に書くスキルで、使用者が打ったときだけ動く。[mattpocock/skills](https://github.com/mattpocock/skills#readme) にある
+- UI:
+  Web などの画面を作る、変えるときは、[impeccable](https://impeccable.style/) のスキルを使う
+
+どちらかのスキルが入っていなければ、リンク先の入れ方を使用者に知らせ、入れるかを聞く。
+
+### 用語と判断を書く
+
+- 用語:
+  [GLOSSARY.md](GLOSSARY.md) に書く。文書、コード、画面の文言では、ここで決めた語を使う。形式は [GLOSSARY-FORMAT.md](https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md) に従う
+- 判断:
+  後から変えにくく、理由を知らないと不思議に見え、ほかの案と比べて決めたものを、ADR (決めたことと理由の記録) として `docs/adr/0001-<slug>.md` の形で書く。設計を変える前に、関係する ADR を読む
+
+## ツールを足す
+
+次の順に、最初に当てはまる所で管理する。バージョンは `2.19.0` のように全部の桁を書く。
+
+1. aqua で入れられるツール:
+   `imports/<種類>.yaml`
+2. プロジェクトが使うパッケージマネージャー (uv、bun、pnpm など) で入れられるツール:
+   そのパッケージマネージャー
+3. どちらでも入れられないツールと、aqua のものでは動かないツール:
+   `mise.toml`
+
+コマンドは README の「[ツールの置き場所](README.md#ツールの置き場所)」にある。
+ツールがなくて hk が失敗すると、hk は `mise use` を勧めるが、上の順で入れる。
+
+### hk と go-task の分担
+
+- hk:
+  リント、フォーマット、コミットと push のときの検査。`hk.pkl` は [hk-config](https://github.com/hituzi-no-sippo/hk-config) を読む
+- go-task:
+  hk でできない処理 (ビルド、リリースなど) を `Taskfile.yml` に書く。リントとフォーマットは `hk check` と `hk fix` で動かし、タスクにしない
+
+### Vite+ を使うとき
+
+[Vite+](https://viteplus.dev) は oxlint と oxfmt を含むので、この 2 つを別に入れない。hk は、ルートの `package.json` に `vite-plus` があると、`vp check` を動かす。
+Vite+ を入れた後に `vp hooks disable` を実行する。Vite+ が git の hook の場所を変え、hk の hook が動かなくなることがあるため。
+
+### Ruby を使うとき
+
+Ruby と gem は [rv](https://github.com/spinel-coop/rv) で入れる。使えるのは Ruby 3.2 以上。
+
+1. `imports/ruby.yaml` に `spinel-coop/rv` を足し、aqua で入れる
+
+2. Ruby のバージョンを決める。`.ruby-version` ができる
+
+   ```bash
+   rv ruby pin <3.4.12 のように全部の桁>
+   ```
+
+3. gem を足す、更新するときは、`Gemfile` を書いてから `Gemfile.lock` を作り、gem を入れる。rv 0.7.2 には `rv add` と `rv sync` がないので、Bundler を使う
+
+   ```bash
+   rv run bundle lock
+   rv clean-install
+   ```
+
+   lock にある gem を新しくするときは、1 行目を `rv run bundle lock --update <gem>` にする
+
+4. gem のコマンドは `bundle exec` を付けて動かす。付けないと、`Gemfile.lock` と違うバージョンが動くことがある
+
+   ```bash
+   rv run bundle exec <command>
+   ```
+
+clone した後と CI では、`rv clean-install` だけで、`Gemfile.lock` のとおりに Ruby と gem が入る。
+
+## main への変更は PR を通す
+
+ブランチを push して PR を作り、CI の `required` が通ってから、GitHub で merge commit としてマージする。main への直接の push と、squash と rebase のマージは使わない。
+
+```bash
+gh pr merge <number> --merge --delete-branch
+```
+
+コミットメッセージと PR の題名は [Conventional Commits](https://www.conventionalcommits.org) の形で書く。依存の更新には `deps` を使う。
