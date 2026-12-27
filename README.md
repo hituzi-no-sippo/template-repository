@@ -107,6 +107,8 @@ hk install
 
 コミットと push のたびに、hk が検査を動かすようになる。clone ごとに 1 回実行する。
 
+テンプレートから作ったリポジトリでは、「[main を守る](#main-を守る)」の設定も 1 回行う。
+
 ## リントとフォーマット
 
 ```bash
@@ -146,6 +148,84 @@ hk-config は、ファイルの種類を見て検査を選ぶ。例えば、`*.p
 4. もう一度 `hk check --all` を実行する
 
 使わない検査は、ツールを入れずに外してよい。
+
+## CI
+
+`.github/workflows/ci.yaml` が、PR と main への push で、GitHub Actions の次のジョブを動かす。hook を入れ忘れた変更も、PR で検査される。
+
+- `check`:
+  `hk check --all` (リンクの検査を除く) と、`actions.lock` の SHA がタグと合っているかの検査。PR では、コミットの履歴に秘密情報がないかと、コミットメッセージの形も調べる。署名があるかは調べない
+- `links`:
+  リンクの検査。外のサイトの障害で PR が止まらないように、失敗してもマージできる
+- `required`:
+  `check` が成功したかをまとめる。マージの条件にするのは、このジョブだけ
+
+ジョブを足すときは、`required` の `needs` にも足す。足さないと、そのジョブが失敗してもマージできる。
+
+CI が入れるのは、aqua と mise のツールだけ。uv や bun などで足したツールを `hk check` が使うなら、`check` のジョブに、そのツールを入れる手順も足す。
+
+CI で秘密情報が見つかったら、その値はもう GitHub に push されている。コミットを消すだけで済ませず、鍵を無効にする。
+
+### main を守る
+
+CI が失敗した変更を main に入れないためには、GitHub の設定も要る。設定はテンプレートから引き継がれないので、作ったリポジトリごとに 1 回、リポジトリの中で次を実行する。[GitHub CLI](https://cli.github.com) (`gh`) と、リポジトリの管理者の権限が要る。GitHub Free では、公開リポジトリだけで使える。
+
+マージの方法を merge commit だけにし、CI が通ったら自動でマージする機能 (auto-merge) を使えるようにする。
+
+```bash
+gh repo edit --enable-merge-commit --enable-squash-merge=false --enable-rebase-merge=false --enable-auto-merge
+```
+
+main への直接の push、force push、`required` が通っていない PR のマージを、所有者も含めて禁じる。
+
+```bash
+gh api --method POST 'repos/{owner}/{repo}/rulesets' --input - <<'JSON'
+{
+  "name": "main-pull-request",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": { "ref_name": { "include": ["~DEFAULT_BRANCH"], "exclude": [] } },
+  "bypass_actors": [],
+  "rules": [
+    { "type": "non_fast_forward" },
+    {
+      "type": "pull_request",
+      "parameters": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": false,
+        "require_code_owner_review": false,
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "allowed_merge_methods": ["merge"]
+      }
+    },
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": false,
+        "required_status_checks": [{ "context": "required", "integration_id": 15368 }]
+      }
+    }
+  ]
+}
+JSON
+```
+
+`15368` は GitHub Actions の ID。ほかのアプリが出した同じ名前の結果を、CI の成功として数えないために指定する。
+
+設定した後は、ブランチを push して PR を作り、`required` が通ってからマージする。
+
+```bash
+gh pr merge <number> --merge --delete-branch
+```
+
+### ワークフローの action を変える
+
+`uses:` には、`@v7.0.1` のように完全なバージョンのタグを書く。タグが指すコミットの SHA は `.github/workflows/actions.lock` に記録する。`uses:` を変えたら、次で書き直し、同じコミットに入れる。GitHub に問い合わせるので、先に `gh auth login` でログインするか、`GH_TOKEN` を設定する。
+
+```bash
+gh-actions-lock
+```
 
 ## ツールの置き場所
 

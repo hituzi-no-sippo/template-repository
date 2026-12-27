@@ -1,0 +1,101 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  # Cancel the old runs of a pull request, but check every push to main.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      # The actions/cache step keeps it. kingfisher takes about 14 seconds to compile its rules.
+      KF_RULE_CACHE_DIR: /var/tmp/kingfisher-rule-cache
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          # Every commit, for the step that looks for secrets in them.
+          fetch-depth: 0
+      - uses: aquaproj/aqua-installer@v4.2.1
+        with:
+          aqua_version: v2.66.6
+          # Download the tools here, where aqua has a token for the GitHub API.
+          # The default (`-l`) leaves the download to `hk check`, which has none.
+          aqua_opts: ''
+      # Installs the tools in `mise.toml`.
+      - uses: jdx/mise-action@v5.6.2
+        with:
+          version: 2026.12.14
+          cache: false
+      - uses: actions/cache@v6.1.0
+        with:
+          path: ${{ env.KF_RULE_CACHE_DIR }}
+          # Has the version of kingfisher.
+          key: kingfisher-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('imports/secrets.yaml') }}
+      # The job `links` runs lychee.
+      - run: hk check --all --skip-step lychee
+      # `hk check` reads only the files, so it misses a secret that a later commit removed.
+      # Every change to main has a pull request, so a push does not need this.
+      - run: >-
+          hk run pre-push --from-ref "origin/$BASE_REF" --to-ref HEAD
+          --step betterleaks --step kingfisher --step trufflehog
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          BASE_REF: ${{ github.base_ref }}
+      # A commit made without the hooks can have a message that `commit-msg` would reject.
+      - run: hk run commit-msg --from-ref "origin/$BASE_REF" --to-ref HEAD
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          BASE_REF: ${{ github.base_ref }}
+      # `hk check` only compares the workflows with the lockfile.
+      # This also asks GitHub whether the locked commits still match the tags.
+      - run: gh-actions-lock --verify
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  # Not in `needs` of `required`: the failure of another site must not stop a merge.
+  links:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: aquaproj/aqua-installer@v4.2.1
+        with:
+          aqua_version: v2.66.6
+          # Download the tools here, as in the job `check`.
+          aqua_opts: ''
+      - run: hk check --all --step lychee
+        env:
+          # Without a token, GitHub limits the requests for its links.
+          GITHUB_TOKEN: ${{ github.token }}
+
+  # The only check that a merge waits for.
+  # Add every job that must pass before a merge to `needs`.
+  required:
+    needs: [check]
+    # A skipped job counts as passed, so run even when a job in `needs` fails.
+    if: always()
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Fail unless every job succeeded
+        env:
+          SUCCEEDED: ${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && !contains(needs.*.result, 'skipped') }}
+        run: test "$SUCCEEDED" = true
