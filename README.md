@@ -5,7 +5,7 @@
 
 ## 使い始める
 
-glibc を使う Linux (Debian、Ubuntu、Arch Linux など。amd64 か arm64) で動く。Git、curl、bash が要る。
+glibc を使う Linux (Debian、Ubuntu、Arch Linux など。amd64 か arm64) で動く。Git、curl、bash と、Node.js が使う libatomic (Debian と Ubuntu では `libatomic1`、Arch Linux では `libatomic`) が要る。
 
 ### 1. aqua を入れる
 
@@ -35,7 +35,34 @@ fish_add_path --move --prepend ~/.local/share/aquaproj-aqua/bin
 
 `AQUA_ROOT_DIR` か `XDG_DATA_HOME` を設定しているなら、fish のパスを bash の行と同じ場所に替える。
 
-### 2. リポジトリを取る
+### 2. mise を入れる
+
+aqua で入れると動かないツールは、[mise](https://mise.jdx.dev) (ツールをバージョンを固定して入れる別のツール) で入れる。`mise version` が動き、`which mise` が aqua の `bin` を指していなければ、インストールは要らない。PATH の設定だけを確かめる。
+
+```bash
+curl -sSfLo mise-install.sh https://github.com/jdx/mise/releases/download/v2026.12.14/install.sh
+echo "9d812eea8ad0e8efa0a3ed87864c9c2de59a2da9881c6730b4b421e740caa88d  mise-install.sh" | sha256sum -c - &&
+  MISE_VERSION=v2026.12.14 sh mise-install.sh
+rm mise-install.sh
+```
+
+aqua の mise では、mise で入れたツールが `command is not found` で失敗する。aqua で mise を入れているなら、aqua の設定から消し、上のコマンドで入れ直す。
+
+mise と、mise が入れたツールを使えるように、PATH を設定する。シェルの設定ファイルにも同じ行を書く。
+
+```bash
+export PATH="$PATH:$HOME/.local/bin:${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/shims"
+```
+
+fish では次のように書く。
+
+```fish
+fish_add_path --append ~/.local/bin ~/.local/share/mise/shims
+```
+
+`MISE_DATA_DIR` か `XDG_DATA_HOME` を設定しているなら、fish のパスを bash の行と同じ場所に替える。
+
+### 3. リポジトリを取る
 
 ```bash
 git clone https://github.com/hituzi-no-sippo/template-repository.git
@@ -44,23 +71,33 @@ cd template-repository
 
 テンプレートから作ったリポジトリでは、URL とディレクトリの名前を、作ったリポジトリのものに替える。
 
-### 3. ツールを入れる
+### 4. ツールを入れる
 
 ```bash
 aqua install
+mise trust
+mise install
 ```
 
 aqua は、ダウンロードしたファイルを `aqua-checksums.json` の checksum と比べ、違えば失敗する。
 
-### 4. 確かめる
+`mise trust` は、このリポジトリの `mise.toml` を読むことを mise に許す。
+
+### 5. バージョンを確かめる
 
 ```bash
 hk --version
 pkl --version
+oxfmt --version
 ```
 
-`imports/hk.yaml` と `imports/pkl.yaml` に書いたバージョンが出れば、開発環境はできている。
-違うバージョンが出たら、別の場所に入れたものが先に見つかっている。`which -a hk pkl` で場所を調べ、aqua の `bin` を PATH の先頭に置く。
+`imports/hk.yaml`、`imports/pkl.yaml`、`mise.toml` に書いたバージョンが出ることを確かめる。
+違うバージョンが出たら、別の場所に入れたものが先に見つかっている。`which -a hk pkl oxfmt` で場所を調べる。
+
+- `hk` か `pkl` が違うとき:
+  aqua の `bin` を PATH の先頭に置く
+- `oxfmt` が違うとき:
+  aqua のグローバルの設定に `oxfmt` があれば消す
 
 ## ツールの置き場所
 
@@ -71,11 +108,9 @@ pkl --version
 2. uv、bun、pnpm などのパッケージマネージャーをプロジェクトが使っていて、そこで入れられるツール:
    そのパッケージマネージャー
 3. どちらでも入れられないツール:
-   [mise](https://mise.jdx.dev) の `mise.toml`
+   mise の `mise.toml`
 
 aqua にあっても、aqua のものでは動かないと分かったツールは mise で入れ、理由を `mise.toml` のコメントに書く。例えば `oxfmt` は、aqua のものが標準入力を読めないので、mise の `npm:oxfmt` で入れる。
-
-mise で管理するツールはまだないので、`mise.toml` は置いていない。最初の 1 つを足すときに作る。
 
 ### バージョンの書き方
 
@@ -101,6 +136,10 @@ mise で管理するツールはまだないので、`mise.toml` は置いてい
 3. `imports/` のファイルと `aqua-checksums.json` を、同じコミットに入れる
 
 バージョンを変えるときも、2 と 3 を行う。使わなくなったバージョンの checksum は、`aqua update-checksum --prune` で消す。
+
+### mise のツールを足す
+
+`mise.toml` の `[tools]` に書いてから、`mise install` を実行する。`mise.lock` を置いていないので、mise は checksum を比べない。
 
 ## 自動更新
 
