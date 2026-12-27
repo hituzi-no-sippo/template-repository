@@ -1,0 +1,3 @@
+[default.extend-words]
+# The linter for GitHub Actions in hk-config (https://github.com/jdx/arbitre).
+arbitre = "arbitre"

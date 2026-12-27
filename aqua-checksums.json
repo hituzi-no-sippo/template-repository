@@ -51,6 +51,16 @@
       "algorithm": "sha256"
     },
     {
+      "id": "github_release/github.com/github/gh-actions-lock/v0.5.1/linux-amd64",
+      "checksum": "94009F287CFCC046FF371824824C203A8A44C981CA2DAC344052744897C29C3A",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/github/gh-actions-lock/v0.5.1/linux-arm64",
+      "checksum": "B51F0BA96784950BF945272C7E0D3F9FB4C53D378B37070F8EB6CDBE71B190A8",
+      "algorithm": "sha256"
+    },
+    {
       "id": "github_release/github.com/google/keep-sorted/v0.12.0/keep-sorted_linux_amd64",
       "checksum": "7EE6258121689254519EF7443AAEFBD7DC940DD09762DDD2D0F8DBB957B7B9B0",
       "algorithm": "sha256"
@@ -58,6 +68,16 @@
     {
       "id": "github_release/github.com/google/keep-sorted/v0.12.0/keep-sorted_linux_arm64",
       "checksum": "E4A9CA0A75D253DD2C3FF87E7904AE643892050EB385539AAFF6EA0D99E4FDFE",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/jdx/arbitre/v3.1.0/arbitre_3.1.0_linux_amd64.tar.gz",
+      "checksum": "158FC62366DA34CF3461E2B606CA64026C62BBC1C85B2E4B97D31A64ED9A13E9",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/jdx/arbitre/v3.1.0/arbitre_3.1.0_linux_arm64.tar.gz",
+      "checksum": "E0ADAA491C40591E6220C27C305124BCF9DDE8D0C8DFD9264965A92E7B893156",
       "algorithm": "sha256"
     },
     {
@@ -111,6 +131,36 @@
       "algorithm": "sha256"
     },
     {
+      "id": "github_release/github.com/rvben/rumdl/v0.4.4/rumdl-v0.4.4-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "D7AC186CD48B5F7740C985F1106A4F1BE761E852D273AA1D1BD2D6B29547B45A",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/rvben/rumdl/v0.4.4/rumdl-v0.4.4-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "790EE6380C6DC5488F66EB8BFDCF0148132641CD797DB89F2B7AD75A950F88C0",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/suzuki-shunsuke/ghalint/v1.6.0/ghalint_1.6.0_linux_amd64.tar.gz",
+      "checksum": "EDA1AF79C1A4A31C2DE5831CD1333AD582FA6FA72015F8E9C1C4525D550C1D35",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/suzuki-shunsuke/ghalint/v1.6.0/ghalint_1.6.0_linux_arm64.tar.gz",
+      "checksum": "F9D8E20A75C934D21EE6AB1967EB79FA125237EF5633C6BFD03B27999C6A6CDA",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/tombi-toml/tombi/v1.12.1/tombi-cli-1.12.1-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "44CB07157F8638423B6C3F78F5F7C99286CBC2FF7C70D0DE12F68039C4A63D61",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/tombi-toml/tombi/v1.12.1/tombi-cli-1.12.1-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "D7B4D8E8934E28FCE9675E6BAB8208C0F640867C1FFFC32F611DA0203C6B3F3C",
+      "algorithm": "sha256"
+    },
+    {
       "id": "github_release/github.com/trufflesecurity/trufflehog/v3.101.0/trufflehog_3.101.0_linux_amd64.tar.gz",
       "checksum": "6E23E5A51C4BE627243C31300C3B00F0AA8582D8DE691C6BE1D0A0B4E4108B67",
       "algorithm": "sha256"
@@ -118,6 +168,36 @@
     {
       "id": "github_release/github.com/trufflesecurity/trufflehog/v3.101.0/trufflehog_3.101.0_linux_arm64.tar.gz",
       "checksum": "24238C8CE1FD697755DB00A229378C629E1F99BEF43649E26632E845C3DCF0EA",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/zizmorcore/zizmor/v1.33.1/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+      "checksum": "AA487C792A7CBBE86E4F8DCCD3B66DE33B3B51813C090AAA0842D7EA08A3FC35",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/zizmorcore/zizmor/v1.33.1/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+      "checksum": "3E6A301C7A820A2501915F5A9DE8C0486DA82BDEC7965F068477538A98743D43",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "http/nodejs.org/dist/v26.15.1/node-v26.15.1-linux-arm64.tar.gz",
+      "checksum": "445CBE20F8DD106DABD470C81BCB0F7758684DAC81DC2B68DFFCB8AF6DE927B5",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "http/nodejs.org/dist/v26.15.1/node-v26.15.1-linux-x64.tar.gz",
+      "checksum": "1866B4E5A0116E006CDFFD40C32980429760613406DF18FA5E8900EFD0A662CD",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "http/unofficial-builds.nodejs.org/download/release/v26.15.1/node-v26.15.1-linux-arm64-musl.tar.gz",
+      "checksum": "27D40F7D5B93EFEDD7AF56FC00EE1E4646FF0A33F6593D627C1C3B1EA6BFD28F",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "http/unofficial-builds.nodejs.org/download/release/v26.15.1/node-v26.15.1-linux-x64-musl.tar.gz",
+      "checksum": "EFEE4F064DCA7445B102877948808658147747DB940A8FA0B786C64C543E37A4",
       "algorithm": "sha256"
     },
     {

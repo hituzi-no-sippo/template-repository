@@ -1,0 +1,3 @@
+# `deps` is a type for updates of dependencies, next to those of Conventional Commits.
+[commit_types]
+deps = { changelog_title = "Dependencies" }

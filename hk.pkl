@@ -1,0 +1,5 @@
+amends "hk:/git/github.com/hituzi-no-sippo/hk-config@v0.1.0/presets.pkl"
+
+import "hk:/git/github.com/hituzi-no-sippo/hk-config@v0.1.0/helpers.pkl"
+
+steps = helpers.preset(new {})
