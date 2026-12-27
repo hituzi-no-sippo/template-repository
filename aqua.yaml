@@ -14,3 +14,6 @@ packages:
   # One file for each kind of tool, named after the groups of hk-config:
   # https://github.com/hituzi-no-sippo/hk-config/tree/main/imports
   - import: imports/*.yaml
+  # Tools that hk-config does not list.
+  # oxfmt in `mise.toml` runs on it.
+  - name: nodejs/node@v26.15.1
