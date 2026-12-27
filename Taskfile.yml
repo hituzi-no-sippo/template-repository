@@ -14,8 +14,8 @@ tasks:
     cmds:
       - scripts/add-tools.sh {{q .KIND}}
 
-  # `test` and `coverage` fail until the project has a language, because a task that measures
-  # nothing and succeeds looks like a measurement. docs/testing.md says how to set them up.
+  # `test`, `coverage` and `mutation` fail until the project has a language, because a task that
+  # measures nothing and succeeds looks like a measurement. docs/testing.md says how to set them up.
   # The verify skill looks for "NOT SET UP" in the output.
   test:
     desc: Run the tests
@@ -28,3 +28,9 @@ tasks:
     preconditions:
       - sh: 'false'
         msg: 'coverage: NOT SET UP. Choose a coverage tool and write this task, as docs/testing.md says.'
+
+  mutation:
+    desc: Break the code in small ways and show the changes that no test noticed
+    preconditions:
+      - sh: 'false'
+        msg: 'mutation: NOT SET UP. Choose a mutation testing tool and write this task, as docs/testing.md says.'

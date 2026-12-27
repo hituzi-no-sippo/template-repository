@@ -97,7 +97,9 @@ clone した後と CI では、`rv clean-install` だけで、`Gemfile.lock` の
 ## テストを書く
 
 テストは `go-task test`、カバレッジ (テストが通っていない行) は `go-task coverage` で動かす。
-言語を決めて最初のコードを足すときは、[docs/testing.md](docs/testing.md) の手順で、2 つのタスクと CI を設定する。設定するまで、どちらのタスクも `NOT SET UP` と出して失敗する。
+言語を決めて最初のコードを足すときは、[docs/testing.md](docs/testing.md) の手順で、`test`、`coverage`、`mutation` のタスクと CI を設定する。設定するまで、どのタスクも `NOT SET UP` と出して失敗する。
+
+テストを書いた後と直した後に、`go-task mutation BASE=origin/HEAD` を実行する。変えたファイルのコードをわざと少し壊し、テストが失敗しなかった壊し方を出す (mutation testing)。出た壊し方ごとに、テストを足すか、足さない理由を報告に書く。テストだけを変えたときの動かし方と、結果の読み方は、[docs/testing.md](docs/testing.md#mutation-testing-の読み方) にある。
 
 ## 作業を終える前に確かめる
 

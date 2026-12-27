@@ -132,7 +132,7 @@ hk-config は、ファイルの種類を見て検査を選ぶ。例えば、`*.p
 
 使わない検査は、ツールを入れずに外してよい。
 
-テストとカバレッジのツールは、[docs/testing.md](docs/testing.md) の手順で足す。
+テスト、カバレッジ、mutation testing (コードをわざと壊し、テストが気づくかを調べる方法) のツールは、[docs/testing.md](docs/testing.md) の手順で足す。
 
 ## CI
 
