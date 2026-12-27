@@ -1,7 +1,7 @@
 # template-repository
 
 新しいリポジトリを作るときの土台にするテンプレート。
-開発に使うツールを [aqua](https://aquaproj.github.io) (CLI ツールをバージョンを固定して入れるツール) で管理する。言語ごとのツールは入れていない。
+開発に使うツールを [aqua](https://aquaproj.github.io) (CLI ツールをバージョンを固定して入れるツール) で管理する。リントとフォーマットは、[hk](https://hk.jdx.dev) (Git の hook でリンタやフォーマッタを動かすツール) が、[hk-config](https://github.com/hituzi-no-sippo/hk-config) (hk の設定のプリセット) を読んで動かす。言語ごとのツールは入れていない。
 
 ## 使い始める
 
@@ -98,6 +98,54 @@ oxfmt --version
   aqua の `bin` を PATH の先頭に置く
 - `oxfmt` が違うとき:
   aqua のグローバルの設定に `oxfmt` があれば消す
+
+### 6. hook を入れる
+
+```bash
+hk install
+```
+
+コミットと push のたびに、hk が検査を動かすようになる。clone ごとに 1 回実行する。
+
+## リントとフォーマット
+
+```bash
+hk check --all
+hk fix --all
+```
+
+`hk check` は調べるだけで、`hk fix` は直せるものを直す。リンクの検査は、外のサイトに接続する。
+
+`hk install` の後は、次の hook も動く。
+
+- `pre-commit`:
+  コミットするファイルを調べ、直せるものは直してコミットに入れる。main への直接のコミットは止めるので、ブランチを作ってからコミットする
+- `commit-msg`:
+  コミットメッセージが [Conventional Commits](https://www.conventionalcommits.org) の形かを調べる。`cog.toml` に足した型 `deps` (依存の更新) も使える
+- `pre-push`:
+  push するコミットに、秘密情報がないかと、署名があるかを調べる。変えたファイルのリントとフォーマットも調べる
+
+### 検査を変える
+
+- 検査を外す:
+  `hk.pkl` の `new {}` に、`new { step = List("signed_commits") }` のように名前を書く。コミットに署名しないなら、この `signed_commits` を外す
+- `typos` が正しい語を誤りとみなす:
+  `_typos.toml` の `[default.extend-words]` に語を足す
+- hk-config のバージョンを変える:
+  `hk.pkl` の 2 つの URL を同じタグにする
+
+ほかの変え方と、検査ごとの注意は、[hk-config の README](https://github.com/hituzi-no-sippo/hk-config#readme) にある。
+
+### 言語のツールを足す
+
+hk-config は、ファイルの種類を見て検査を選ぶ。例えば、`*.py` のファイルを足すと、Python の検査が動き、ツールがなければ失敗する。言語を使い始めるときに、ツールを足す。
+
+1. 言語のファイルを `git add` してから `hk check --all --no-fail-fast` を実行し、足りないツールを調べる
+2. hk-config の [`imports/`](https://github.com/hituzi-no-sippo/hk-config/tree/main/imports) か [`mise.toml`](https://github.com/hituzi-no-sippo/hk-config/blob/main/mise.toml) に、そのツールがあれば、同じバージョンを使う
+3. 下の「ツールの置き場所」の順に、足す所を決める。aqua で足す手順は「aqua のツールを足す」、mise で足す手順は「mise のツールを足す」にある
+4. もう一度 `hk check --all` を実行する
+
+使わない検査は、ツールを入れずに外してよい。
 
 ## ツールの置き場所
 
