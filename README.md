@@ -14,7 +14,7 @@ glibc を使う Linux (Debian、Ubuntu、Arch Linux など。amd64 か arm64) �
 ```bash
 curl -sSfLO https://raw.githubusercontent.com/aquaproj/aqua-installer/v4.2.1/aqua-installer
 echo "1f7d1aa992a4119ab3f36a06a9f04e128d8fd89569d8e98e5598971b4934df7c  aqua-installer" | sha256sum -c - &&
-  bash aqua-installer -v v2.66.1
+  bash aqua-installer -v v2.66.6
 rm aqua-installer
 ```
 
