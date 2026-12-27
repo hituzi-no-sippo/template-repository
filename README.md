@@ -132,6 +132,8 @@ hk-config は、ファイルの種類を見て検査を選ぶ。例えば、`*.p
 
 使わない検査は、ツールを入れずに外してよい。
 
+テストとカバレッジのツールは、[docs/testing.md](docs/testing.md) の手順で足す。
+
 ## CI
 
 `.github/workflows/ci.yaml` が、PR と main への push で、GitHub Actions の次のジョブを動かす。hook を入れ忘れた変更も、PR で検査される。
