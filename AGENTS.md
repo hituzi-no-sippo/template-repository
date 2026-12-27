@@ -94,6 +94,11 @@ Ruby と gem は [rv](https://github.com/spinel-coop/rv) で入れる。使え�
 
 clone した後と CI では、`rv clean-install` だけで、`Gemfile.lock` のとおりに Ruby と gem が入る。
 
+## テストを書く
+
+テストは `go-task test`、カバレッジ (テストが通っていない行) は `go-task coverage` で動かす。
+言語を決めて最初のコードを足すときは、[docs/testing.md](docs/testing.md) の手順で、2 つのタスクと CI を設定する。設定するまで、どちらのタスクも `NOT SET UP` と出して失敗する。
+
 ## 作業を終える前に確かめる
 
 ファイルを変えたら、作業が終わったと報告する前に、verify スキル ([.claude/skills/verify/SKILL.md](.claude/skills/verify/SKILL.md)) で、変えたものを実際に動かして確かめる。

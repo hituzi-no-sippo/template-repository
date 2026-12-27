@@ -13,3 +13,18 @@ tasks:
       vars: [KIND]
     cmds:
       - scripts/add-tools.sh {{q .KIND}}
+
+  # `test` and `coverage` fail until the project has a language, because a task that measures
+  # nothing and succeeds looks like a measurement. docs/testing.md says how to set them up.
+  # The verify skill looks for "NOT SET UP" in the output.
+  test:
+    desc: Run the tests
+    preconditions:
+      - sh: 'false'
+        msg: 'test: NOT SET UP. Choose a test tool and write this task, as docs/testing.md says.'
+
+  coverage:
+    desc: Run the tests and show which lines they did not run
+    preconditions:
+      - sh: 'false'
+        msg: 'coverage: NOT SET UP. Choose a coverage tool and write this task, as docs/testing.md says.'
