@@ -219,6 +219,16 @@ JSON
 gh pr merge <number> --merge --delete-branch
 ```
 
+### 脆弱性の報告を受ける
+
+[docs/SECURITY.md](docs/SECURITY.md) は、GitHub の「Report a vulnerability」から報告するように案内している。このボタンは、リポジトリごとに次を実行すると出る。公開リポジトリだけで使える。
+
+```bash
+gh api --method PUT 'repos/{owner}/{repo}/private-vulnerability-reporting'
+```
+
+非公開のリポジトリでは、`docs/SECURITY.md` の報告の方法を、使う連絡先に書き換える。
+
 ### ワークフローの action を変える
 
 `uses:` には、`@v7.0.1` のように完全なバージョンのタグを書く。タグが指すコミットの SHA は `.github/workflows/actions.lock` に記録する。`uses:` を変えたら、次で書き直し、同じコミットに入れる。GitHub に問い合わせるので、先に `gh auth login` でログインするか、`GH_TOKEN` を設定する。
