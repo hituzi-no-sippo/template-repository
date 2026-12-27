@@ -94,6 +94,12 @@ Ruby と gem は [rv](https://github.com/spinel-coop/rv) で入れる。使え�
 
 clone した後と CI では、`rv clean-install` だけで、`Gemfile.lock` のとおりに Ruby と gem が入る。
 
+## 作業を終える前に確かめる
+
+ファイルを変えたら、作業が終わったと報告する前に、verify スキル ([.claude/skills/verify/SKILL.md](.claude/skills/verify/SKILL.md)) で、変えたものを実際に動かして確かめる。
+
+アプリ (画面、コマンド、API) を足したら、ほかの機能を作る前に、verify スキルの「アプリの動かし方」を埋める。空のままでは、どの変更も「検証済み」と報告できない。
+
 ## main への変更は PR を通す
 
 ブランチを push して PR を作り、CI の `required` が通ってから、GitHub で merge commit としてマージする。main への直接の push と、squash と rebase のマージは使わない。
