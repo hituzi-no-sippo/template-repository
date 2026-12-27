@@ -3,6 +3,10 @@
 .env.*
 !.env.example
 
+# Share .claude/, even when the global gitignore of a developer ignores it
+!/.claude/
+.claude/worktrees/
+
 # Settings for one machine
 .claude/settings.local.json
 mise.local.toml
