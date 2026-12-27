@@ -276,3 +276,4 @@ aqua にあっても、aqua のものでは動かないと分かったツール�
 ## ライセンス
 
 [MIT License](LICENSE)
+This is teh text.
