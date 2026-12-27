@@ -1,0 +1,129 @@
+{
+  "checksums": [
+    {
+      "id": "github_release/github.com/apple/pkl/0.33.2/pkl-linux-aarch64",
+      "checksum": "C40945073FE071D085BD17559A1D7D5EC105EF2DFFFF4ED0F93D2E3AA365A932",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/apple/pkl/0.33.2/pkl-linux-amd64",
+      "checksum": "BBED52AE778A1B403A919E68587862149BDD4B6B6BBB869DF4C92AA30BFB2DCE",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/betterleaks/betterleaks/v2.0.3/betterleaks_2.0.3_linux_arm64.tar.gz",
+      "checksum": "8790663ED57553F56AA8B750773C745FC900A5BF88055A224317FEA37F096927",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/betterleaks/betterleaks/v2.0.3/betterleaks_2.0.3_linux_x64.tar.gz",
+      "checksum": "08300905D9C526A19712779BA05084A734ED9FDCC633DA72A8EC4A708A6BA2AC",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/cocogitto/cocogitto/7.0.0/cocogitto-7.0.0-aarch64-unknown-linux-gnu.tar.gz",
+      "checksum": "379949F50C4F8245EF9532913E83F351C048B55E40EBD52ED8A850642C07A753",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/cocogitto/cocogitto/7.0.0/cocogitto-7.0.0-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "E03938FF2C4C86D71C00C0F3284DBBE95C5CA76FE34A51F33E945C23010D59BB",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/crate-ci/typos/v1.52.2/typos-v1.52.2-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "F2F54B567F5F4688F000F1BF85C585EE22CCE3B55BEFC9418BCDD4C5ADC16595",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/crate-ci/typos/v1.52.2/typos-v1.52.2-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "3B13D1291281D39D01822E54035636487A7A0F228E70097899B1E33AEB0E7E93",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/editorconfig-checker/editorconfig-checker/v4.1.0/editorconfig-checker-linux-amd64.tar.gz",
+      "checksum": "2F83E123EAA339172D06548ED726A969D774965B4DDC76CAD314959080C2337E",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/editorconfig-checker/editorconfig-checker/v4.1.0/editorconfig-checker-linux-arm64.tar.gz",
+      "checksum": "ED84E86445D4880CC6098626B70C70E74348A9CE6831842FDC56F0CF16CD28E9",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/google/keep-sorted/v0.12.0/keep-sorted_linux_amd64",
+      "checksum": "7EE6258121689254519EF7443AAEFBD7DC940DD09762DDD2D0F8DBB957B7B9B0",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/google/keep-sorted/v0.12.0/keep-sorted_linux_arm64",
+      "checksum": "E4A9CA0A75D253DD2C3FF87E7904AE643892050EB385539AAFF6EA0D99E4FDFE",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/jdx/hk/v2.19.0/hk-aarch64-unknown-linux-gnu.tar.gz",
+      "checksum": "5B16A2F265E81D4E14646822481CDA86762AF649575F4686DD056D0C1DB96D9A",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/jdx/hk/v2.19.0/hk-x86_64-unknown-linux-gnu.tar.gz",
+      "checksum": "3CE40379A3889C7B8459DC68D6F266619C92367C277564543511FE1AE0DC7E07",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/jqlang/jq/jq-1.8.2/jq-linux-amd64",
+      "checksum": "B1C22172DD303F3BE49E935AA56AA48A8B7A46E0BC838B4997D3BB451495870F",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/jqlang/jq/jq-1.8.2/jq-linux-arm64",
+      "checksum": "8B85C817833814DDCA00A144C33705546355AFCCF0CF39B188F3CDB48B852309",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/lycheeverse/lychee/lychee-v0.24.2/lychee-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "5D0B0E3AEAB240F41920C633A6EAF97599BE6EEDDA034B36E858EDE7DBA5E535",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/lycheeverse/lychee/lychee-v0.24.2/lychee-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "73657A111819A30C47C08352896796F23D64E4EB2B3ED39B6D32149241566FC5",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/mongodb/kingfisher/v2.25.0/kingfisher-linux-arm64.tgz",
+      "checksum": "EDA0B5D1B40BD5E71C236BEA51F070C25FD05DBD1FB7F3E5916428FAB0FEC95A",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/mongodb/kingfisher/v2.25.0/kingfisher-linux-x64.tgz",
+      "checksum": "B228B9C0A16A0E41EA8FB55FC9FE07FE45424508FA350A2833226A971988C9AA",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/owenlamont/ryl/v0.31.0/ryl-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "5835C5021E8BCD01FDBC279AE8E1BB33062F32D4F52B69A5AB58D99FB0C04FA3",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/owenlamont/ryl/v0.31.0/ryl-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "4634FE2B986B3B22F39E5CC4F5F2C5E00BB2AF4C4861AA0C0A5C721DA51149F0",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/trufflesecurity/trufflehog/v3.101.0/trufflehog_3.101.0_linux_amd64.tar.gz",
+      "checksum": "6E23E5A51C4BE627243C31300C3B00F0AA8582D8DE691C6BE1D0A0B4E4108B67",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/trufflesecurity/trufflehog/v3.101.0/trufflehog_3.101.0_linux_arm64.tar.gz",
+      "checksum": "24238C8CE1FD697755DB00A229378C629E1F99BEF43649E26632E845C3DCF0EA",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.610.0/registry.yaml",
+      "checksum": "3BC9BF3A95178037F6DE3FC935A76184B68EF3CF96FB91F49F360F44B4E1E958",
+      "algorithm": "sha256"
+    }
+  ]
+}
