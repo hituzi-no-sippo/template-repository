@@ -131,6 +131,16 @@
       "algorithm": "sha256"
     },
     {
+      "id": "github_release/github.com/mvdan/sh/v3.15.0/shfmt_v3.15.0_linux_amd64",
+      "checksum": "F2492D84C0608CCCADABF7B1F94F0B669352F17C5D19ECAC5F1418B6835F5E41",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/mvdan/sh/v3.15.0/shfmt_v3.15.0_linux_arm64",
+      "checksum": "80D76B688845A088C186A33842AB92678DE473535E8C4A52A8777D0C69BD435A",
+      "algorithm": "sha256"
+    },
+    {
       "id": "github_release/github.com/owenlamont/ryl/v0.31.0/ryl-aarch64-unknown-linux-musl.tar.gz",
       "checksum": "5835C5021E8BCD01FDBC279AE8E1BB33062F32D4F52B69A5AB58D99FB0C04FA3",
       "algorithm": "sha256"
