@@ -1,0 +1,16 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Settings for one machine
+.claude/settings.local.json
+mise.local.toml
+
+# git worktrees
+/.worktrees/
+
+# Editors and OS
+*.swp
+*~
+.DS_Store
