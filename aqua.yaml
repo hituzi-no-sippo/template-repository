@@ -17,3 +17,8 @@ packages:
   # Tools that hk-config does not list.
   # oxfmt in `mise.toml` runs on it.
   - name: nodejs/node@v26.15.1
+  # Runs `Taskfile.yml`.
+  - name: go-task/task@v3.55.0
+    command_aliases:
+      - command: task
+        alias: go-task

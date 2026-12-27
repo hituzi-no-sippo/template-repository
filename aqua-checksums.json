@@ -61,6 +61,16 @@
       "algorithm": "sha256"
     },
     {
+      "id": "github_release/github.com/go-task/task/v3.55.0/task_linux_amd64.tar.gz",
+      "checksum": "82ED42072D958476EE5DA1619366BCC6BFF06CC567EB1403E83BE3B03A21DD03",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/go-task/task/v3.55.0/task_linux_arm64.tar.gz",
+      "checksum": "6DADCFE592C04B1AC4CBB3175CF4388A61E01359CE699164A2DDF441A50D36DB",
+      "algorithm": "sha256"
+    },
+    {
       "id": "github_release/github.com/google/keep-sorted/v0.12.0/keep-sorted_linux_amd64",
       "checksum": "7EE6258121689254519EF7443AAEFBD7DC940DD09762DDD2D0F8DBB957B7B9B0",
       "algorithm": "sha256"

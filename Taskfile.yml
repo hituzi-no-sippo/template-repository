@@ -1,0 +1,15 @@
+---
+version: '3'
+
+tasks:
+  setup:
+    desc: Install the tools and the git hooks, once for each clone
+    cmds:
+      - scripts/setup.sh
+
+  tools:add:
+    desc: Copy the tools of one kind from hk-config and install them, such as `go-task tools:add KIND=python`
+    requires:
+      vars: [KIND]
+    cmds:
+      - scripts/add-tools.sh {{q .KIND}}
