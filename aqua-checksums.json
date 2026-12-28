@@ -1,6 +1,11 @@
 {
   "checksums": [
     {
+      "id": "github_archive/github.com/bats-core/bats-core/v1.14.0",
+      "checksum": "BB537B70B15B732F6D8827DD6578E3D8CE166636CE1F18EA9A074184FCCE9177",
+      "algorithm": "sha256"
+    },
+    {
       "id": "github_release/github.com/apple/pkl/0.33.2/pkl-linux-aarch64",
       "checksum": "C40945073FE071D085BD17559A1D7D5EC105EF2DFFFF4ED0F93D2E3AA365A932",
       "algorithm": "sha256"
