@@ -107,6 +107,10 @@ clone した後と CI では、`rv clean-install` だけで、`Gemfile.lock` の
 
 アプリ (画面、コマンド、API) を足したら、ほかの機能を作る前に、verify スキルの「アプリの動かし方」を埋める。空のままでは、どの変更も「検証済み」と報告できない。
 
+## リリース
+
+タグと GitHub Release は、[docs/releasing.md](docs/releasing.md) の手順で `go-task release` が作る。公開されて戻しにくいので、実行する前に使用者に聞く。リリースノートの一覧には、PR の題名がそのまま載る。
+
 ## main への変更は PR を通す
 
 ブランチを push して PR を作り、CI の `required` が通ってから、GitHub で merge commit としてマージする。main への直接の push と、squash と rebase のマージは使わない。

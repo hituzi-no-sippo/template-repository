@@ -45,6 +45,8 @@ jobs:
           key: kingfisher-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('imports/secrets.yaml') }}
       # The job `links` runs lychee.
       - run: hk check --all --skip-step lychee
+      - run: go-task release:test
+        if: ${{ !cancelled() }}
       # `hk check` reads only the files, so it misses a secret that a later commit removed.
       # Every change to main has a pull request, so a push does not need this.
       - run: >-
