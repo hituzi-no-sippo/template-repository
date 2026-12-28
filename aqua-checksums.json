@@ -1,6 +1,11 @@
 {
   "checksums": [
     {
+      "id": "github_archive/github.com/bats-core/bats-core/v1.14.0",
+      "checksum": "BB537B70B15B732F6D8827DD6578E3D8CE166636CE1F18EA9A074184FCCE9177",
+      "algorithm": "sha256"
+    },
+    {
       "id": "github_release/github.com/apple/pkl/0.33.2/pkl-linux-aarch64",
       "checksum": "C40945073FE071D085BD17559A1D7D5EC105EF2DFFFF4ED0F93D2E3AA365A932",
       "algorithm": "sha256"
@@ -148,6 +153,16 @@
     {
       "id": "github_release/github.com/mvdan/sh/v3.15.0/shfmt_v3.15.0_linux_arm64",
       "checksum": "80D76B688845A088C186A33842AB92678DE473535E8C4A52A8777D0C69BD435A",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/orhun/git-cliff/v2.14.2/git-cliff-2.14.2-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "4BE21B21EC9699AF4D330B224AEBA8A41D41D8F5B351CA2DA8A9EA2BDC36380F",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/orhun/git-cliff/v2.14.2/git-cliff-2.14.2-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "FA21E2FC70046FCFD0E43E5E4613873AB799AFF3D9DC8559C00D31B270E417D0",
       "algorithm": "sha256"
     },
     {

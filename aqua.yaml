@@ -22,3 +22,7 @@ packages:
     command_aliases:
       - command: task
         alias: go-task
+  # `scripts/release-changes.sh` runs it.
+  - name: orhun/git-cliff@v2.14.2
+  # Runs `tests/release.bats`.
+  - name: bats-core/bats-core@v1.14.0

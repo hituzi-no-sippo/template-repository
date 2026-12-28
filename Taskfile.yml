@@ -14,6 +14,29 @@ tasks:
     cmds:
       - scripts/add-tools.sh {{q .KIND}}
 
+  release:notes:
+    desc: Print a draft of the release notes, such as `go-task release:notes VERSION=v0.1.0`
+    silent: true
+    requires:
+      vars: [VERSION]
+    cmds:
+      - scripts/release-notes.sh {{q .VERSION}}
+
+  release:
+    desc: Tag main and publish it, such as `go-task release VERSION=v0.1.0 NOTES=notes.md`
+    requires:
+      vars: [VERSION, NOTES]
+    # So that a relative path in NOTES works in every directory.
+    dir: '{{.USER_WORKING_DIR}}'
+    cmds:
+      - '{{q .ROOT_DIR}}/scripts/release.sh {{q .VERSION}} {{q .NOTES}}'
+
+  release:test:
+    desc: Test the scripts that release a version, without GitHub
+    cmds:
+      # Through aqua, because a shim of mise can come first in PATH.
+      - aqua exec -- bats tests/release.bats
+
   # `test`, `coverage` and `mutation` fail until the project has a language, because a task that
   # measures nothing and succeeds looks like a measurement. docs/testing.md says how to set them up.
   # The verify skill looks for "NOT SET UP" in the output.

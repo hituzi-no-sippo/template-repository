@@ -1,0 +1,44 @@
+# The list of merged pull requests in the release notes. `scripts/release-changes.sh` runs git-cliff.
+# https://git-cliff.org/docs/configuration
+[changelog]
+body = """
+{% if commits %}\
+## Changes
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ group | striptags | trim }}
+
+{% for commit in commits -%}
+- {% if commit.scope %}{{ commit.scope }}: {% endif %}{{ commit.message | split(pat="\n") | first | trim }}
+{% endfor -%}
+{% endfor -%}
+{% endif -%}
+"""
+trim = true
+
+[git]
+conventional_commits = true
+# Keep a pull request whose title has no type. It goes to "Other".
+filter_unconventional = false
+commit_preprocessors = [
+  # GitHub writes the title of the pull request below this line.
+  { pattern = '^Merge pull request #([0-9]+) from \S+\s+([^\n]+)', replace = "$2 (#$1)" },
+]
+# The first match wins. The numbers in the comments set the order of the groups.
+commit_parsers = [
+  { field = "merge_commit", pattern = "false", skip = true },
+  # A merge without a pull request, such as main into a branch.
+  { message = "^Merge (branch|remote-tracking branch|tag|commit) ", skip = true },
+  { field = "breaking", pattern = "true", group = "<!-- 0 -->Breaking changes" },
+  { message = '^feat(\(.+\))?!?:', group = "<!-- 1 -->Features" },
+  { message = '^fix(\(.+\))?!?:', group = "<!-- 2 -->Fixes" },
+  { message = '^perf(\(.+\))?!?:', group = "<!-- 3 -->Performance" },
+  { message = '^deps(\(.+\))?!?:', group = "<!-- 4 -->Dependencies" },
+  { message = '^docs(\(.+\))?!?:', group = "<!-- 5 -->Documentation" },
+  # GitHub names the pull request `Revert "<title>"`.
+  { message = '^(Revert "|revert(\(.+\))?!?:)', group = "<!-- 6 -->Reverts" },
+  { message = '^(refactor|style|build|test|ci|chore)(\(.+\))?!?:', skip = true },
+  { message = ".*", group = "<!-- 7 -->Other" },
+]
+# Make one list, also when a tag without a release is in the range.
+ignore_tags = ".*"
+sort_commits = "oldest"

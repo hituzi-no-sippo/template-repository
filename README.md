@@ -274,6 +274,10 @@ hk-config のバージョンを上げて、要るツールが増えたときも�
 
 `mise.toml` の `[tools]` に書いてから、`mise install` を実行する。`mise.lock` を置いていないので、mise は checksum を比べない。
 
+## リリース
+
+`go-task release` が、CI の通った main にタグを打ち、マージした PR の一覧を付けて GitHub Release を作る。手順は [docs/releasing.md](docs/releasing.md) にある。
+
 ## 自動更新
 
 [Renovate](https://docs.renovatebot.com) (依存の更新の PR を作るツール) は、`.renovaterc.json` で止めている。設定を書くまで、バージョンは手で上げる。
